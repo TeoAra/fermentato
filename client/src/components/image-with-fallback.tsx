@@ -9,6 +9,7 @@ import {
   UserCircle
 } from "lucide-react";
 import { cloudinaryUrl, cloudinarySrcSet } from "@/lib/cloudinary";
+import { cn } from "@/lib/utils";
 
 export type ImageType = "beer" | "pub" | "brewery" | "user" | "food" | "bottle";
 
@@ -95,7 +96,7 @@ export default function ImageWithFallback({
   const srcSet = src && !noSrcSet ? cloudinarySrcSet(src, srcSetWidths) : "";
 
   return (
-    <div className={`relative overflow-hidden ${containerClassName} ${className}`}>
+    <div className={cn("relative overflow-hidden", className, containerClassName)}>
       {!shouldShowFallback && (
         <img
           src={optimized}
